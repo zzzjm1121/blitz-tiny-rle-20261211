@@ -15,3 +15,12 @@ newline, so a run can never cross from one line into the next.
 ```bash
 node main.ts
 ```
+
+## Notes
+
+The encoder makes a single pass over the input: one regex scans each line and
+emits `<count><letter>` per maximal run, so memory stays flat regardless of
+file size. A run that hits the end of a line is closed there — the `.` in the
+pattern never matches a newline, so runs never merge across lines. Runs of
+length 1 are still written with an explicit `1` prefix, keeping the output
+format uniform for the decoder.
